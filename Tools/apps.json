@@ -216,15 +216,15 @@
       "repo": "joshi-ios",
       "zrodlo": "md",
       "dokumenty": {
-        "pl": "joshi/1.5.1",
-        "en": "joshi/1.5.1/en"
+        "pl": "joshi/2.0",
+        "en": "joshi/2.0/en"
       },
       "ai": true,
       "kontakt": "joshi@jd-japanese.pl",
       "ikona": "App/Resources/Assets.xcassets/AppIcon.appiconset/icon-1024.png",
       "wSklepie": true,
       "kolejnosc": 4,
-      "wersja": "1.5.1"
+      "wersja": "2.1.0"
     },
     {
       "slug": "kazoekata",
@@ -310,7 +310,7 @@
       "ikona": "App/Resources/Assets.xcassets/AppIcon.appiconset/icon-1024.png",
       "wSklepie": true,
       "kolejnosc": 9,
-      "wersja": "2.0.0"
+      "wersja": "2.1.0"
     },
     {
       "slug": "onomatope",

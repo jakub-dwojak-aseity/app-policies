@@ -2186,7 +2186,15 @@ def tabela_grupy(moje, jezyk, n):
         if p_:
             przyklad = (f'<span lang="ja">{przyklad_jp(p_)}</span>'
                         + (f'<span class="podpis">{e(p_[jezyk])}</span>' if p_.get(jezyk) else ""))
-        wiersze.append(f'<tr><th scope="row" lang="ja">{ruby_html(j.get("termin") or "")}</th>'
+        # Termin z dopiskiem („〜ています（結果の状態）”) pod `nowrap` tabeli zabierał
+        # na telefonie całą szerokość i kolumna przykładu znikała za krawędzią —
+        # wolno mu się złamać, ale tylko przed nawiasem.
+        termin = ruby_html(j.get("termin") or "")
+        lamie = ""
+        if "（" in termin:
+            termin = termin.replace("（", "<wbr>（")
+            lamie = ' style="white-space:normal;word-break:keep-all"'
+        wiersze.append(f'<tr><th scope="row" lang="ja"{lamie}>{termin}</th>'
                        f'<td class="tekst">{ruby_html(j["nazwa"][jezyk])}</td>'
                        f'<td class="tekst">{przyklad}</td></tr>')
     glowa = "".join(f'<th scope="col">{e(k)}</th>' for k in kol)

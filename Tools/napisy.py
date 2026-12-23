@@ -217,10 +217,10 @@ NAPISY = {
         # stronie linku** – bo to jest cała robota tego bloku: powiedzieć wprost,
         # która z dwóch stron o partykułach jest tą pełną.
         "powiazane_partykuly": "pełny przewodnik po sześciu partykułach i ich rolach",
-        "powiazane_formy": "wszystkie czternaście form czasownika w jednym miejscu",
+        "powiazane_formy": "tabela odmiany i reguły: jak te formy zbudować",
         "powiazane_n5_n5.g1.particles": "te same partykuły w kursie N5, po kolei "
                                         "z resztą gramatyki poziomu",
-        "powiazane_n5_n5.g3.verb-forms": "formy czasownika jako punkt kursu N5",
+        "powiazane_n5_n5.g3.verb-forms": "co znaczą formy N5 i kiedy której użyć",
         "powiazane_potoczny_voicing": "udźwięcznienia w mowie potocznej – ten sam "
                                       "znak 濁点 w skrótach, nie w onomatopejach",
         "powiazane_onomatopeje_l2": "pary onomatopei – 濁点 zmieniający nie skrót, "
@@ -281,7 +281,7 @@ NAPISY = {
         "grupa_lexeme_opis": "いらっしゃる, 召し上がる, 伺う – dwadzieścia słów czczących i skromnych, każde z czasownikiem zwykłym obok i zdaniem, w którym stoi.",
         "grupa_n5.g1.particles_opis": "は, が, を, に, で, と, も, の, や, だけ – piętnaście ról partykuł, z których składa się zwykłe japońskie zdanie.",
         "grupa_n5.g2.time-place_opis": "に, から〜まで, ごろ, ぐらい, あります i います – osiem punktów o tym, kiedy, gdzie i czy coś w ogóle jest.",
-        "grupa_n5.g3.verb-forms_opis": "〜ます, 〜て, 〜ています, 〜ない, 〜た – jedenaście form czasownika N5, z różnicą między czynnością w toku a jej skutkiem.",
+        "grupa_n5.g3.verb-forms_opis": "Kiedy użyć 〜ます, 〜ています, 〜ない i 〜た? Jedenaście punktów N5 ze znaczeniem i przykładami, w tym czynność w toku a jej skutek.",
         "grupa_n5.g4.requests_opis": "〜てください, 〜てもいいです, 〜てはいけません – siedem sposobów na prośbę, pozwolenie i zakaz, od najgrzeczniejszego.",
         "grupa_n5.g5.adjectives_opis": "い形容詞 i な形容詞, 〜くないです, 〜より, いちばん – siedem punktów o odmianie przymiotnika i o porównywaniu.",
         "grupa_n5.g6.wishes_opis": "〜たい, 〜がほしい, 〜ませんか, 〜ましょう – sześć form, którymi mówi się, czego się chce i do czego się zaprasza.",
@@ -359,6 +359,26 @@ NAPISY = {
         "temat_keigo_tytul": "Keigo – japońska grzeczność w praktyce",
         "temat_keigo_opis": "Formy czczące i skromne oraz wzorce, które nakłada się na większość "
                             "słów – co powiedzieć i dlaczego akurat to.",
+        # SEO 23.12: pytania, skróty i kontekstowe wyjścia do sklepu.
+        "skroty_tytul": "Szukasz konkretnej formy?",
+        "skrot_masu": "forma ます (masu)",
+        "skrot_ta": "forma て i czas przeszły た",
+        "skrot_nai": "forma ない i przeczenia",
+        "skrot_tai": "forma たい (tai): chcę coś zrobić",
+        "skrot_przyszly": "ます o przyszłości (kurs N5)",
+        "temat_formy_pytanie": "Jak odmienia się japoński czasownik?",
+        "temat_liczniki_pytanie": "Czym są japońskie liczniki?",
+        "cta_formy": "Przećwicz odmianę w aplikacji {apka}",
+        "cta_liczniki": "Przećwicz liczniki w aplikacji {apka}",
+        "cta_onomatopeje": "Ćwicz onomatopeje w aplikacji {apka}",
+        "cta_n5": "Przećwicz N5 w aplikacji {apka}",
+        "zaproszenie_onomatopeje": "Te słowa są w darmowej części aplikacji {apka}.",
+        "zaproszenie_n5": "Te formy są w darmowym poziomie N5 aplikacji {apka}.",
+        "darmowe_onomatope": "Za darmo: dwa pierwsze poziomy w całości. Pozostałe jednym zakupem; wyjaśnienia AI: bezpłatna pula, większa w subskrypcji.",
+        "temat_onomatopeje_opis_strony": "Japońskie onomatopeje to słowa, które naśladują dźwięk i stan: ból (ずきずき), zmęczenie (へとへと), pary z 濁点 – ze znaczeniem i przykładami.",
+        "grupa_onomatope_l1.bol_tytul": "Ból po japońsku: ずきずき, ちくちく i inne onomatopeje",
+        "grupa_onomatope_l1.zmeczenie_tytul": "Zmęczenie i sen po japońsku: へとへと, くたくた, うとうと",
+        "grupa_n5.g3.verb-forms_tytul": "Formy czasownika na N5: 〜ます, 〜て, 〜ない, 〜た – co znaczą",
     },
     "en": {
         "html_lang": "en",
@@ -498,10 +518,10 @@ NAPISY = {
         "nauka_skad": "Where this comes from",
         "nauka_powiazane": "See also",
         "powiazane_partykuly": "the full guide to six particles and the roles they take",
-        "powiazane_formy": "all fourteen verb forms in one place",
+        "powiazane_formy": "the conjugation chart and rules: how to build these forms",
         "powiazane_n5_n5.g1.particles": "the same particles inside the N5 course, "
                                         "in order with the rest of the level",
-        "powiazane_n5_n5.g3.verb-forms": "verb forms as a point of the N5 course",
+        "powiazane_n5_n5.g3.verb-forms": "what the N5 forms mean and when to use each",
         "powiazane_potoczny_voicing": "voicing in casual speech – the same 濁点, "
                                       "in contractions rather than in mimetics",
         "powiazane_onomatopeje_l2": "mimetic pairs – 濁点 changing not a contraction "
@@ -558,7 +578,7 @@ NAPISY = {
         "grupa_lexeme_opis": "いらっしゃる, 召し上がる, 伺う – twenty honorific and humble words, each beside its plain verb and inside a sentence.",
         "grupa_n5.g1.particles_opis": "は, が, を, に, で, と, も, の, や, だけ – fifteen particle roles that an ordinary Japanese sentence is built from.",
         "grupa_n5.g2.time-place_opis": "に, から〜まで, ごろ, ぐらい, あります and います – eight points about when, where, and whether something is there at all.",
-        "grupa_n5.g3.verb-forms_opis": "〜ます, 〜て, 〜ています, 〜ない, 〜た – eleven N5 verb forms, with the difference between an action in progress and its result.",
+        "grupa_n5.g3.verb-forms_opis": "When to use 〜ます, 〜ています, 〜ない and 〜た: eleven N5 points with meanings and examples, including action in progress versus its result.",
         "grupa_n5.g4.requests_opis": "〜てください, 〜てもいいです, 〜てはいけません – seven ways to ask, to permit and to forbid, from the most polite down.",
         "grupa_n5.g5.adjectives_opis": "い and な adjectives, 〜くないです, 〜より, いちばん – seven points on adjective inflection and on comparing things.",
         "grupa_n5.g6.wishes_opis": "〜たい, 〜がほしい, 〜ませんか, 〜ましょう – six forms for saying what you want and for inviting someone along.",
@@ -591,8 +611,7 @@ NAPISY = {
         "temat_liczniki_opis": "How to read 3本, 4人 or 8匹: 1–10 charts for つ, 人, 本, 枚, 匹 "
                                "and 冊, the sound-change patterns, 22 counters with sentences and practice.",
         "temat_formy_tytul": "Japanese Verb Conjugation Chart: Masu, Te, Ta & Nai Forms",
-        "temat_formy_opis": "Conjugation chart for 書く, 食べる, する and 来る, the godan and "
-                            "ichidan rules, every form with an example, and practice with answers.",
+        "temat_formy_opis": "How to conjugate Japanese verbs: 書く, 食べる, する, 来る – masu, te, past (ta) and negative (nai) forms, godan and ichidan rules, practice.",
         "darmowe_kaname": "Free: all of JLPT N5, no session limit, no ads. "
                           "Higher levels are a purchase; a few AI analyses a month are free.",
         "darmowe_katsuyokei": "Free: levels 1 and 2 in full, up to the te-form. "
@@ -630,5 +649,25 @@ NAPISY = {
                             "– what to say and why that one.",
         "do_tresci": "Skip to content",
         "nawigacja": "Site",
+        # SEO 23.12: pytania, skróty i kontekstowe wyjścia do sklepu.
+        "skroty_tytul": "Looking for one form?",
+        "skrot_masu": "masu form (ます)",
+        "skrot_ta": "te form and past tense (た)",
+        "skrot_nai": "nai form and negatives",
+        "skrot_tai": "tai form (たい): want to",
+        "skrot_przyszly": "masu for the future (N5)",
+        "temat_formy_pytanie": "How do Japanese verbs conjugate?",
+        "temat_liczniki_pytanie": "What are Japanese counters?",
+        "cta_formy": "Practise conjugation in {apka}",
+        "cta_liczniki": "Practise counters in {apka}",
+        "cta_onomatopeje": "Practise mimetic words in {apka}",
+        "cta_n5": "Practise N5 in {apka}",
+        "zaproszenie_onomatopeje": "These words are in the free part of the {apka} app.",
+        "zaproszenie_n5": "These forms are in the free N5 level of the {apka} app.",
+        "darmowe_onomatope": "Free: the first two levels in full. The rest with one purchase; AI explanations: a free allowance, a larger one with a subscription.",
+        "temat_onomatopeje_opis_strony": "Japanese mimetic words imitate sounds and states: pain (ずきずき), tiredness (へとへと), 濁点 pairs – with meanings and example sentences.",
+        "grupa_onomatope_l1.bol_tytul": "Pain in Japanese: ずきずき, ちくちく and other mimetic words",
+        "grupa_onomatope_l1.zmeczenie_tytul": "Tired and sleepy in Japanese: へとへと, くたくた, うとうと",
+        "grupa_n5.g3.verb-forms_tytul": "N5 verb forms: 〜ます, 〜て, 〜ない, 〜た – meaning and examples",
     },
 }

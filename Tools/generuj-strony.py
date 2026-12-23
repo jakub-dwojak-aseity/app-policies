@@ -1634,8 +1634,19 @@ TEMATY = (
      "sciezka": {"pl": "nauka/mylace-pary", "en": "en/learn/confusing-pairs"}},
     {"apka": "katsuyokei", "klucz": "formy",
      "sciezka": {"pl": "nauka/formy-czasownika", "en": "en/learn/verb-forms"},
+     # `cta` — kontekstowy nagłówek wyjścia do sklepu zamiast „Skąd ten materiał”.
+     # `skroty` — (klucz napisu, cel, kotwica): odsyłacze nazwane tak, jak pyta
+     # czytelnik; cel `None` to ta sama strona (GSC 23.12: „masu/nai/tai form”).
+     "cta": True,
+     "skroty": (
+         ("skrot_masu", None, "p-masu"),
+         ("skrot_ta", None, "p-te-koncowki"),
+         ("skrot_nai", None, "p-nai"),
+         ("skrot_tai", {"klucz": "n5", "grupa": "n5.g6.wishes"}, "n5-wish-tai"),
+         ("skrot_przyszly", {"klucz": "n5", "grupa": "n5.g3.verb-forms"}, "n5-verb-masu"),
+     ),
      "powiazane": ({"klucz": "n5", "grupa": "n5.g3.verb-forms"},)},
-    {"apka": "kazoekata", "klucz": "liczniki",
+    {"apka": "kazoekata", "klucz": "liczniki", "cta": True,
      "sciezka": {"pl": "nauka/liczniki-japonskie", "en": "en/learn/japanese-counters"}},
     {"apka": "kuzushi", "klucz": "potoczny",
      "sciezka": {"pl": "nauka/mowa-potoczna", "en": "en/learn/casual-japanese"},
@@ -1670,12 +1681,13 @@ TEMATY = (
     # siostra w `review-content.py`, tutaj stoją tylko adresy; kubełki `l1` i `l2`
     # zachowały dawny klucz właśnie po to, żeby te dwa adresy nie zginęły —
     # poszły do Search Console 13.09.
-    {"apka": "onomatope", "klucz": "onomatopeje",
+    {"apka": "onomatope", "klucz": "onomatopeje", "cta": True,
      "sciezka": {"pl": "nauka/onomatopeje", "en": "en/learn/japanese-mimetics"},
      "grupy": (
-         {"grupa": "l1.bol", "sciezka": {"pl": "bol", "en": "pain"}, "tabela": True},
+         {"grupa": "l1.bol", "sciezka": {"pl": "bol", "en": "pain"}, "tabela": True, "cta": True},
          {"grupa": "l1.drzenie", "sciezka": {"pl": "drzenie", "en": "shivering"}},
-         {"grupa": "l1.zmeczenie", "sciezka": {"pl": "zmeczenie", "en": "tiredness"}},
+         {"grupa": "l1.zmeczenie", "sciezka": {"pl": "zmeczenie", "en": "tiredness"},
+          "tabela": True, "cta": True},
          {"grupa": "l1",
           "sciezka": {"pl": "cialo-i-samopoczucie", "en": "body-and-feeling"}},
          # Obie sekcje par pocięte 13.09 na pół w kolejności gojūon — decyzja
@@ -1709,6 +1721,7 @@ TEMATY = (
           "sciezka": {"pl": "czas-i-miejsce", "en": "time-and-place"}},
          {"grupa": "n5.g3.verb-forms",
           "sciezka": {"pl": "formy-czasownika", "en": "verb-forms"},
+          "tabela": True, "cta": True,
           "powiazane": ({"klucz": "formy"},)},
          {"grupa": "n5.g4.requests",
           "sciezka": {"pl": "prosby-i-zakazy", "en": "requests-and-prohibitions"}},
@@ -2209,7 +2222,9 @@ def strona_tematu(temat, a, eksport, jezyk, manifest, apki, zywe=(), grupa=None)
         nazwa_g = nazwa_grupy(eksport, grupa, jezyk)
         sufiks = n.get("temat_%s_sufiks" % temat["klucz"],
                        n["temat_%s_tytul" % temat["klucz"]])
-        tytul = "%s – %s" % (nazwa_g, sufiks)
+        tytul = (n.get("grupa_%s_%s_tytul" % (eksport.get("apka", ""), grupa["grupa"]))
+                 or n.get("grupa_%s_tytul" % grupa["grupa"])
+                 or "%s – %s" % (nazwa_g, sufiks))
         opis = opis_grupy(eksport, temat, grupa, jezyk, nazwa_g, sufiks)
         # **Podtytuł na stronie mówi co innego niż `<title>` — dopóki opis jest
         # wspólnym ogonem.** Ogon powtarza nazwę sekcji, a pod nagłówkiem, który tę
@@ -2248,12 +2263,45 @@ def strona_tematu(temat, a, eksport, jezyk, manifest, apki, zywe=(), grupa=None)
         hasla.append(html_hasla)
         hasla_po_id[jednostka["id"]] = (etykieta, html_hasla, kot)
 
+    apka = t["nazwa"].split(":")[0].strip()
+    z_cta = bool((grupa or temat).get("cta"))
     if poradnik:
         tresc_poradnika, spis = poradnik_html(poradnik, eksport, jezyk, n, a, temat,
                                               hasla_po_id, zajete)
         hasla = [tresc_poradnika]
+        # Pytanie nad wstępem poradnika: odpowiada na nie przejrzany tekst siostry,
+        # witryna dokłada tylko nagłówek.
+        pytanie = n.get("temat_%s_pytanie" % temat["klucz"])
+        if pytanie:
+            spis.insert(0, f'<li><a href="#pytanie">{e(pytanie)}</a></li>')
+            hasla.insert(0, f'<h2 id="pytanie">{e(pytanie)}</h2>')
     elif grupa and grupa.get("tabela"):
-        hasla = [tabela_grupy(moje, jezyk, n)] + hasla
+        wstep = [tabela_grupy(moje, jezyk, n)]
+        if z_cta:
+            wstep.append(
+                f'<aside class="zaproszenie"><p>'
+                f'{e(n["zaproszenie_%s" % temat["klucz"]].format(apka=apka))}</p>'
+                + wyjscie_do_sklepu(a, n, kampania="web-%s-%s-srodek"
+                                    % (temat["klucz"], grupa["grupa"]))
+                + "</aside>")
+        hasla = wstep + hasla
+
+    # Skróty pod nazwami, których czytelnik szuka. Cel nieżywy pomija się po cichu,
+    # jak przy `powiazane`; zerwaną kotwicę łapie bramka 2.
+    skroty = []
+    for klucz, cel, kotwica_celu in (() if grupa else temat.get("skroty", ())):
+        adres_celu = ""
+        if cel:
+            wpis = next((z for z in zywe if z[0]["klucz"] == cel["klucz"]), None)
+            inna_g = wpis and next((g for g in grupy_zywe(wpis[0], wpis[2])
+                                    if g["grupa"] == cel["grupa"]), None)
+            if not inna_g:
+                continue
+            adres_celu = wzgledny(glebokosc, sciezki_tematu(wpis[0], jezyk, inna_g)[0])
+        skroty.append(f'<li><a href="{adres_celu}#{kotwica_celu}">{e(n[klucz])}</a></li>')
+    skroty_html = (f'<nav class="spis-tematu" aria-label="{e(n["skroty_tytul"])}">'
+                   f'<p class="podtytul">{e(n["skroty_tytul"])}</p>'
+                   f'<ul>{"".join(skroty)}</ul></nav>') if skroty else ""
 
     # **Spis sekcji zawsze pionowy, jeden odnośnik pod drugim** — rozstrzygnięcie
     # Jakuba z 13.09, wzorem strony o partykułach. Pierwsza wersja przełączała
@@ -2356,17 +2404,19 @@ def strona_tematu(temat, a, eksport, jezyk, manifest, apki, zywe=(), grupa=None)
         pozostale_html = (f'<h2>{e(n["nauka_link"])}</h2>'
                           f'<ul class="zwykla">{"".join(pozycje_t)}</ul>')
 
-    apka = t["nazwa"].split(":")[0].strip()
+    naglowek_cta = (n["cta_%s" % temat["klucz"]].format(apka=apka) if z_cta
+                    else n["nauka_skad"])
     tresc = (
         '<div class="in"><div class="waska">'
         + szyld_tematu(ikona, tytul, podtytul)
+        + skroty_html
         + spis_sekcji
         + "".join(hasla)
         # Wyjście do aplikacji jako jedno wezwanie z Kinako (makieta W01): nagłówek
         # „Skąd ten materiał”, zdanie o pochodzeniu i blok sklepu — ten sam tekst,
         # co dotąd, w jednej karcie w kolorze apki zamiast trzech luźnych akapitów.
         + f'<section class="cta">{wyglad.kinako("radosny", 64)}<div>'
-        + f"<h2>{e(n['nauka_skad'])}</h2>"
+        + f"<h2>{e(naglowek_cta)}</h2>"
         # Sama nazwa własna, bez podtytułu ze sklepu: „z darmowej części aplikacji
         # Kazoekata: Liczniki japońskie i przeszło jej przegląd" rozpada się na
         # dwukropku. Nazwa przed dwukropkiem jest tą, której aplikacja używa o sobie.
@@ -2462,8 +2512,9 @@ def rozdroze_tematu(temat, a, eksport, jezyk, manifest):
     z_poradnikiem = "_poradnik" if eksport.get("poradnik") else ""
     tytul = n.get("temat_%s_tytul%s" % (temat["klucz"], z_poradnikiem),
                   n["temat_%s_tytul" % temat["klucz"]])
-    opis = n.get("temat_%s_opis%s" % (temat["klucz"], z_poradnikiem),
-                 n["temat_%s_opis" % temat["klucz"]])
+    opis = n.get("temat_%s_opis_strony" % temat["klucz"]) or n.get(
+        "temat_%s_opis%s" % (temat["klucz"], z_poradnikiem),
+        n["temat_%s_opis" % temat["klucz"]])
     ikona = wzgledny(glebokosc, f"assets/ikony/{a['slug']}.webp")
     baza = manifest["bazaAdresu"]
     dom = "index.html" if jezyk == "pl" else "en/index.html"
@@ -2505,10 +2556,15 @@ def rozdroze_tematu(temat, a, eksport, jezyk, manifest):
                  + wyjscie_do_sklepu(a, n, kampania="web-%s" % temat["klucz"])
                  + "</div></section>")
     else:
+        z_cta = temat.get("cta")
+        naglowek_cta = (n["cta_%s" % temat["klucz"]].format(apka=apka) if z_cta
+                        else n["nauka_skad"])
         tresc = (szyld + karty_html
                  + f'<section class="cta">{wyglad.kinako("radosny", 64)}<div>'
-                 + f"<h2>{e(n['nauka_skad'])}</h2>"
-                 + f'<p>{e(n["nauka_skad_opis"].format(apka=apka))}</p></div></section>')
+                 + f"<h2>{e(naglowek_cta)}</h2>"
+                 + f'<p>{e(n["nauka_skad_opis"].format(apka=apka))}</p>'
+                 + (wyjscie_do_sklepu(a, n, kampania="web-%s" % temat["klucz"]) if z_cta else "")
+                 + "</div></section>")
     tresc = f'<div class="in"><div class="waska">{tresc}</div></div>'
 
     jsonld = {
@@ -3745,6 +3801,14 @@ def bramki(apki, pliki, manifest, zapowiedziane=()):
                 docelowy = (docelowy + "/index.html").lstrip("/")
             if docelowy not in powstana:
                 bledy.append(f"{adres}: link do nieistniejącego {docelowy}")
+        # Kotwice: wzorzec wyżej pomija każdy link z `#`, a skróty na stronie
+        # form celują w identyfikatory, które nadaje eksport siostry.
+        for link, kotw in re.findall(r'href="([^"#:]*)#([^"]+)"', tresc):
+            docelowy = os.path.normpath(os.path.join(katalog.as_posix(), link)) if link else adres
+            if link.endswith("/"):
+                docelowy = os.path.normpath(os.path.join(docelowy, "index.html"))
+            if docelowy in pliki and f'id="{kotw}"' not in pliki[docelowy]:
+                bledy.append(f"{adres}: brak kotwicy #{kotw} w {docelowy}")
 
     # 3. Każda strona ma tytuł, opis, język i adres kanoniczny; opis mieści się w 160.
     for adres, tresc in pliki.items():
